@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Каталог программ — ItronStudio</title>
+    <title>Программы — ItronStudio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,80 +13,89 @@
         <a href="index.html" class="brand">ItronStudio</a>
         <nav>
             <a href="index.html">Главная</a>
-            <a href="catalog.html" class="active">Каталог</a>
-            <a href="about.html">О студии</a>
+            <a href="catalog.html" class="active">Программы</a>
+            <a href="news.html">Новости</a>
+            <a href="refund.html">Правила возврата</a>
         </nav>
     </div>
 </header>
 
 <main>
-    <h1 class="section-title">Все приложения</h1>
+    <h1 style="margin-bottom: 20px;">Каталог программ</h1>
 
-    <!-- Кнопки фильтрации (визуальные) -->
-    <div style="margin-bottom: 24px; display: flex; gap: 10px; flex-wrap: wrap;">
-        <button class="btn">Все</button>
-        <button class="btn btn-outline">Windows</button>
-        <button class="btn btn-outline">Linux</button>
-        <button class="btn btn-outline">Утилиты</button>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px;">
+        <div id="filters" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn" onclick="setFilter('all', this)">Все</button>
+            <button class="btn btn-outline" onclick="setFilter('Windows', this)">Windows</button>
+            <button class="btn btn-outline" onclick="setFilter('Linux', this)">Linux</button>
+        </div>
+        <input type="text" id="search" class="search-input" placeholder="Поиск программы..." oninput="renderApps()">
     </div>
 
-    <div class="grid">
-        <div class="card">
-            <div>
-                <div class="card-header">
-                    <div class="app-icon">IC</div>
-                    <div>
-                        <h3>ItronCleaner</h3>
-                        <small>Windows 10/11, Linux</small>
-                    </div>
-                </div>
-                <span class="badge">Система</span>
-                <p>Очистка мусорных файлов и оптимизация свободного места на диске.</p>
-            </div>
-            <div class="card-actions">
-                <a href="app.html" class="btn">Страница программы</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div>
-                <div class="card-header">
-                    <div class="app-icon">IN</div>
-                    <div>
-                        <h3>ItronNotes</h3>
-                        <small>Windows 10/11</small>
-                    </div>
-                </div>
-                <span class="badge">Продуктивность</span>
-                <p>Локальный блокнот с шифрованием и быстрым поиском по тегам.</p>
-            </div>
-            <div class="card-actions">
-                <a href="app.html" class="btn">Страница программы</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div>
-                <div class="card-header">
-                    <div class="app-icon">IP</div>
-                    <div>
-                        <h3>ItronPass</h3>
-                        <small>Windows / Linux</small>
-                    </div>
-                </div>
-                <span class="badge">Безопасность</span>
-                <p>Офлайн-генератор и хранитель сложных паролей в локальной базе.</p>
-            </div>
-            <div class="card-actions">
-                <a href="app.html" class="btn">Страница программы</a>
-            </div>
-        </div>
-    </div>
+    <div id="catalog-grid" class="grid">Загрузка...</div>
 </main>
 
 <footer>
-    &copy; 2026 ItronStudio.
+    <div class="footer-content">
+        <span>&copy; 2026 ItronStudio</span>
+        <div>
+            <a href="index.html">Главная</a>
+            <a href="refund.html">Правила возврата</a>
+        </div>
+    </div>
 </footer>
+
+<script>
+let allApps = [];
+let currentOS = 'all';
+
+fetch('data.json')
+    .then(res => res.json())
+    .then(data => {
+        allApps = data.apps;
+        renderApps();
+    });
+
+function setFilter(os, btn) {
+    currentOS = os;
+    document.querySelectorAll('#filters button').forEach(b => b.classList.add('btn-outline'));
+    btn.classList.remove('btn-outline');
+    renderApps();
+}
+
+function renderApps() {
+    const query = document.getElementById('search').value.toLowerCase();
+    const filtered = allApps.filter(app => {
+        const matchOS = currentOS === 'all' || app.os.includes(currentOS);
+        const matchText = app.name.toLowerCase().includes(query) || app.shortDesc.toLowerCase().includes(query);
+        return matchOS && matchText;
+    });
+
+    const grid = document.getElementById('catalog-grid');
+    if (filtered.length === 0) {
+        grid.innerHTML = '<p>Ничего не найдено.</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(app => `
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <div class="app-icon">${app.icon}</div>
+                    <div>
+                        <h3>${app.name}</h3>
+                        <small>v${app.version} • ${app.os.join(', ')}</small>
+                    </div>
+                </div>
+                <span class="badge">${app.price}</span>
+                <span class="badge">${app.category}</span>
+                <p>${app.shortDesc}</p>
+            </div>
+            <a href="app.html?id=${app.id}" class="btn">Открыть описание</a>
+        </div>
+    `).join('');
+}
+</script>
 
 </body>
 </html>
