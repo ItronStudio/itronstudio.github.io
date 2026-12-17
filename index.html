@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ItronStudio Store — Магазин десктопных приложений</title>
+    <title>ItronStudio — Полезное ПО и лаунчер приложений</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <header>
     <div class="nav-container">
         <a href="index.html" class="brand">
-            <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
+            <svg width="30" height="30" viewBox="0 0 120 120" fill="none">
                 <circle cx="60" cy="60" r="52" stroke="#f8d43c" stroke-width="9"/>
                 <circle cx="60" cy="34" r="7" fill="#f8d43c"/>
                 <rect x="54" y="48" width="12" height="44" rx="2" fill="#f8d43c"/>
@@ -20,62 +20,89 @@
         </a>
         <nav>
             <a href="index.html" class="active">Главная</a>
-            <a href="catalog.html">Каталог</a>
-            <a href="about.html">О студии</a>
+            <a href="catalog.html">Программы</a>
+            <a href="news.html">Новости</a>
+            <a href="refund.html">Правила возврата</a>
         </nav>
     </div>
 </header>
 
 <main>
     <section class="hero">
-        <h1>ЭТО ТЕСТОВАЯ НЕ РАБОЧАЯ ВЕРСИЯ САЙТА</h1>
-        <p>Легкие, быстрые и удобные десктопные программы от ItronStudio без лишней рекламы и навязанных сервисов.</p>
-        <a href="catalog.html" class="btn">Открыть весь каталог</a>
+        <h1>Единый лаунчер программ ItronStudio</h1>
+        <p>Все наши десктопные утилиты устанавливаются, обновляются и активируются через фирменный клиент ItronLauncher.</p>
+        <div id="launcher-buttons" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="#" id="win-dl" class="btn">Скачать лаунчер (Windows)</a>
+            <a href="#" id="linux-dl" class="btn" style="background: #ffffff; color: #1f291c;">Для Linux</a>
+        </div>
     </section>
 
-    <h2 class="section-title">Популярные приложения</h2>
-    <div class="grid">
-        <!-- Карточка 1 -->
-        <div class="card">
-            <div>
-                <div class="card-header">
-                    <div class="app-icon">IC</div>
-                    <div>
-                        <h3>ItronCleaner</h3>
-                        <small>v1.2 • Windows / Linux</small>
-                    </div>
-                </div>
-                <span class="badge">Бесплатно</span>
-                <p>Быстрая очистка временных файлов системы и кэша браузеров в один клик.</p>
-            </div>
-            <div class="card-actions">
-                <a href="app.html" class="btn">Подробнее</a>
-            </div>
-        </div>
-
-        <!-- Карточка 2 -->
-        <div class="card">
-            <div>
-                <div class="card-header">
-                    <div class="app-icon">IN</div>
-                    <div>
-                        <h3>ItronNotes</h3>
-                        <small>v2.0 • Windows</small>
-                    </div>
-                </div>
-                <span class="badge">Бесплатно</span>
-                <p>Минималистичный менеджер заметок и задач с поддержкой Markdown и горячих клавиш.</p>
-            </div>
-            <div class="card-actions">
-                <a href="app.html" class="btn">Подробнее</a>
-            </div>
-        </div>
+    <div class="section-header">
+        <h2>Наши приложения</h2>
+        <a href="catalog.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Все программы &rarr;</a>
     </div>
+    <div id="featured-apps" class="grid">Загрузка списка программ...</div>
+
+    <div class="section-header">
+        <h2>Новости разработки</h2>
+        <a href="news.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Все новости &rarr;</a>
+    </div>
+    <div id="latest-news" class="grid">Загрузка новостей...</div>
 </main>
 
 <footer>
-    &copy; 2026 ItronStudio. Размещено на GitHub Pages.
+    <div class="footer-content">
+        <span>&copy; 2026 ItronStudio</span>
+        <div>
+            <a href="catalog.html">Программы</a>
+            <a href="news.html">Новости</a>
+            <a href="refund.html">Правила возврата</a>
+        </div>
+    </div>
 </footer>
+
+<script>
+fetch('data.json')
+    .then(res => res.json())
+    .then(data => {
+        // Ссылки на лаунчер
+        document.getElementById('win-dl').href = data.launcher.winUrl;
+        document.getElementById('linux-dl').href = data.launcher.linuxUrl;
+
+        // Вывод первых 3 программ
+        const appsBox = document.getElementById('featured-apps');
+        appsBox.innerHTML = data.apps.slice(0, 3).map(app => `
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="app-icon">${app.icon}</div>
+                        <div>
+                            <h3>${app.name}</h3>
+                            <small>v${app.version} • ${app.os.join(', ')}</small>
+                        </div>
+                    </div>
+                    <span class="badge">${app.price}</span>
+                    <span class="badge">${app.category}</span>
+                    <p>${app.shortDesc}</p>
+                </div>
+                <a href="app.html?id=${app.id}" class="btn">Подробнее</a>
+            </div>
+        `).join('');
+
+        // Вывод последних 2 новостей
+        const newsBox = document.getElementById('latest-news');
+        newsBox.innerHTML = data.news.slice(0, 2).map(item => `
+            <div class="card">
+                <div>
+                    <small style="color: var(--primary); font-weight: 600;">${item.date} • ${item.tag}</small>
+                    <h3 style="margin: 8px 0;">${item.title}</h3>
+                    <p>${item.summary}</p>
+                </div>
+                <a href="news.html" class="btn btn-outline">Читать далее</a>
+            </div>
+        `).join('');
+    });
+</script>
 
 </body>
 </html>
