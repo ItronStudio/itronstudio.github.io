@@ -2,15 +2,104 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>ItronStudio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ItronStudio — Создание полезного ПО</title>
     <style>
-        body{
-            background-color: green;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #3da012;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .logo-wrapper {
+            margin-bottom: 24px;
+        }
+
+        /* Векторная версия вашего логотипа */
+        .logo-svg {
+            width: 110px;
+            height: 110px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #f8d43c; /* Желтый цвет в тон логотипа */
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: #f2fce9;
+            margin-bottom: 36px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #f8d43c;
+            color: #1f5408;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 14px 32px;
+            border-radius: 8px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:hover {
+            background-color: #ffe059;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.75);
         }
     </style>
 </head>
 <body>
-    <h1>ItronStudio</h1>
-    <p>Моя первая страница на GitHub Pages.</p>
+
+    <div class="container">
+        <div class="logo-wrapper">
+            <!-- Логотип нарисован кодом (SVG), поэтому он не потеряет качество -->
+            <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+                <circle cx="60" cy="60" r="52" stroke="#f8d43c" stroke-width="7"/>
+                <circle cx="60" cy="34" r="6.5" fill="#f8d43c"/>
+                <rect x="54.5" y="48" width="11" height="44" rx="2" fill="#f8d43c"/>
+            </svg>
+        </div>
+
+        <h1>ItronStudio</h1>
+        <p class="subtitle">Разработка удобного и полезного программного обеспечения для повседневных задач.</p>
+
+        <a href="#projects" class="btn">Смотреть проекты</a>
+    </div>
+
+    <footer>
+        &copy; 2026 ItronStudio
+    </footer>
+
 </body>
 </html>
