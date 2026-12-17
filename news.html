@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости разработки — ItronStudio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="brand">ItronStudio</a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Программы</a>
+            <a href="news.html" class="active">Новости</a>
+            <a href="refund.html">Правила возврата</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <h1 style="margin-bottom: 24px;">Новости разработки</h1>
+    <div id="news-list" style="display: flex; flex-direction: column; gap: 20px;">
+        Загрузка новостей...
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <span>&copy; 2026 ItronStudio</span>
+        <div>
+            <a href="refund.html">Правила возврата</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+fetch('data.json')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('news-list').innerHTML = data.news.map(item => `
+            <article class="card" style="padding: 26px;">
+                <div style="margin-bottom: 8px;">
+                    <span class="badge">${item.tag}</span>
+                    <small style="color: var(--text-muted);">${item.date}</small>
+                </div>
+                <h2 style="margin-bottom: 12px; font-size: 1.4rem;">${item.title}</h2>
+                <p style="color: var(--text-dark); font-size: 1rem; margin-bottom: 0;">${item.content}</p>
+            </article>
+        `).join('');
+    });
+</script>
+
+</body>
+</html>
