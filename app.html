@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ItronCleaner — Скачать | ItronStudio</title>
+    <title>О программе — ItronStudio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,46 +13,68 @@
         <a href="index.html" class="brand">ItronStudio</a>
         <nav>
             <a href="index.html">Главная</a>
-            <a href="catalog.html">Каталог</a>
-            <a href="about.html">О студии</a>
+            <a href="catalog.html">Программы</a>
+            <a href="news.html">Новости</a>
+            <a href="refund.html">Правила возврата</a>
         </nav>
     </div>
 </header>
 
 <main>
-    <a href="catalog.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">&larr; Назад в каталог</a>
+    <a href="catalog.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">&larr; Назад к списку программ</a>
 
-    <div class="card" style="margin-top: 20px; padding: 30px;">
-        <div class="card-header" style="margin-bottom: 20px;">
-            <div class="app-icon" style="width: 64px; height: 64px; font-size: 1.5rem;">IC</div>
-            <div>
-                <h1 style="font-size: 1.8rem;">ItronCleaner</h1>
-                <p style="margin: 0; color: #666;">Версия 1.2.0 • Размер: 14.5 МБ</p>
-            </div>
-        </div>
-
-        <p style="font-size: 1.05rem; color: var(--text-dark); margin-bottom: 24px;">
-            Удобная утилита для безопасного удаления временных файлов, логов и кэша приложений. Не затрагивает системный реестр и не требует фоновых служб.
-        </p>
-
-        <!-- Кнопка скачивания (укажите ссылку на ваш GitHub Releases) -->
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px;">
-            <a href="#" class="btn">Скачать для Windows (.exe)</a>
-            <a href="#" class="btn btn-outline">Скачать для Linux (.AppImage)</a>
-        </div>
-
-        <h3 style="margin-bottom: 10px;">Системные требования:</h3>
-        <ul style="margin-left: 20px; line-height: 1.8; color: #444;">
-            <li>ОС: Windows 10 / 11 (64-bit) или Ubuntu 20.04+</li>
-            <li>Оперативная память: от 2 ГБ</li>
-            <li>Свободное место на диске: 50 МБ</li>
-        </ul>
+    <div id="app-details" class="card" style="margin-top: 20px; padding: 30px;">
+        Загрузка информации о программе...
     </div>
 </main>
 
 <footer>
-    &copy; 2026 ItronStudio.
+    <div class="footer-content">
+        <span>&copy; 2026 ItronStudio</span>
+        <div>
+            <a href="refund.html">Правила возврата</a>
+        </div>
+    </div>
 </footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const appId = params.get('id');
+
+fetch('data.json')
+    .then(res => res.json())
+    .then(data => {
+        const app = data.apps.find(a => a.id === appId) || data.apps[0];
+        document.title = `${app.name} — ItronStudio`;
+
+        document.getElementById('app-details').innerHTML = `
+            <div class="card-header" style="margin-bottom: 16px;">
+                <div class="app-icon" style="width: 64px; height: 64px; font-size: 1.5rem;">${app.icon}</div>
+                <div>
+                    <h1 style="font-size: 1.8rem;">${app.name}</h1>
+                    <small style="color: var(--text-muted); font-size: 0.95rem;">
+                        Версия ${app.version} • Платформы: ${app.os.join(', ')} • Стоимость: <strong>${app.price}</strong>
+                    </small>
+                </div>
+            </div>
+
+            <p style="font-size: 1.05rem; color: var(--text-dark); line-height: 1.6;">${app.fullDesc}</p>
+
+            <div class="info-box">
+                <strong>Как установить или приобрести:</strong><br>
+                Скачивание дистрибутива, оплата лицензии и получение обновлений происходят исключительно внутри десктопного приложения <strong>ItronLauncher</strong>.
+                <div style="margin-top: 12px;">
+                    <a href="index.html" class="btn">Скачать ItronLauncher</a>
+                </div>
+            </div>
+
+            <h3 style="margin: 20px 0 10px;">Системные требования:</h3>
+            <ul style="margin-left: 20px; line-height: 1.8; color: #444;">
+                ${app.requirements.map(req => `<li>${req}</li>`).join('')}
+            </ul>
+        `;
+    });
+</script>
 
 </body>
 </html>
