@@ -1,8 +1,4 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
     --primary: #3da012;
@@ -10,6 +6,7 @@
     --accent: #f8d43c;
     --accent-hover: #ffe059;
     --text-dark: #1f291c;
+    --text-muted: #5a6657;
     --bg-light: #f4f7f2;
     --white: #ffffff;
 }
@@ -23,7 +20,6 @@ body {
     min-height: 100vh;
 }
 
-/* Шапка сайта */
 header {
     background-color: var(--primary);
     color: var(--white);
@@ -51,19 +47,17 @@ header {
     font-size: 1.4rem;
 }
 
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
 nav a {
     color: var(--white);
     text-decoration: none;
-    margin-left: 20px;
     font-weight: 500;
     transition: color 0.2s;
 }
 
-nav a:hover, nav a.active {
-    color: var(--accent);
-}
+nav a:hover, nav a.active { color: var(--accent); }
 
-/* Основной контент */
 main {
     max-width: 1000px;
     width: 100%;
@@ -72,7 +66,6 @@ main {
     flex: 1;
 }
 
-/* Приветственный баннер */
 .hero {
     background-color: var(--primary);
     color: var(--white);
@@ -82,37 +75,24 @@ main {
     margin-bottom: 36px;
 }
 
-.hero h1 {
-    color: var(--accent);
-    font-size: 2.2rem;
-    margin-bottom: 12px;
-}
+.hero h1 { color: var(--accent); font-size: 2.1rem; margin-bottom: 12px; }
+.hero p { font-size: 1.05rem; max-width: 640px; margin: 0 auto 24px; line-height: 1.5; }
 
-.hero p {
-    font-size: 1.1rem;
-    max-width: 600px;
-    margin: 0 auto 24px;
-    line-height: 1.5;
-}
-
-/* Кнопки */
 .btn {
     display: inline-block;
     background-color: var(--accent);
     color: #1f5408;
     font-weight: 700;
-    padding: 12px 24px;
+    padding: 12px 22px;
     border-radius: 8px;
     text-decoration: none;
     transition: 0.2s;
     border: none;
     cursor: pointer;
+    font-size: 0.95rem;
 }
 
-.btn:hover {
-    background-color: var(--accent-hover);
-    transform: translateY(-2px);
-}
+.btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
 
 .btn-outline {
     background-color: transparent;
@@ -120,27 +100,25 @@ main {
     color: var(--primary);
 }
 
-.btn-outline:hover {
-    background-color: var(--primary);
-    color: var(--white);
-}
+.btn-outline:hover { background-color: var(--primary); color: var(--white); }
 
-/* Сетка карточек */
-.section-title {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 32px 0 18px;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 20px;
 }
 
 .card {
     background: var(--white);
     border-radius: 12px;
-    padding: 20px;
+    padding: 22px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
@@ -165,6 +143,7 @@ main {
     justify-content: center;
     font-weight: bold;
     font-size: 1.2rem;
+    flex-shrink: 0;
 }
 
 .badge {
@@ -175,27 +154,50 @@ main {
     padding: 4px 8px;
     border-radius: 6px;
     font-weight: 600;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    margin-right: 6px;
 }
 
-.card p {
+.card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px; }
+
+.info-box {
+    background: #e9f7e3;
+    border-left: 4px solid var(--primary);
+    padding: 16px;
+    border-radius: 8px;
+    margin: 20px 0;
     font-size: 0.95rem;
-    color: #555;
-    line-height: 1.4;
-    margin-bottom: 20px;
+    line-height: 1.5;
 }
 
-.card-actions {
-    display: flex;
-    gap: 10px;
+.search-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 10px 14px;
+    border: 2px solid #dce6d8;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
 }
 
-/* Подвал */
+.search-input:focus { border-color: var(--primary); }
+
 footer {
     background-color: #1f291c;
     color: #a3b39e;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
+    padding: 28px 20px;
+    margin-top: 50px;
     font-size: 0.9rem;
 }
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+footer a { color: #dce6d8; text-decoration: none; margin-left: 15px; }
+footer a:hover { color: var(--accent); }
